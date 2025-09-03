@@ -1,0 +1,53 @@
+A critical error occurred:
+Traceback (most recent call last):
+  File "E:\GP 2\noise_analyzer\main.py", line 48, in <module>
+    NoiseAnalyzerApp().run()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\kivy\app.py", line 955, in run
+    self._run_prepare()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\kivy\app.py", line 925, in _run_prepare
+    root = self.build()
+  File "E:\GP 2\noise_analyzer\main.py", line 37, in build
+    return MainLayout()
+  File "E:\GP 2\noise_analyzer\ui\main_layout.py", line 23, in __init__
+    self.chart_widget = ChartWidget(span_select_callback=self.on_span_select)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GP 2\noise_analyzer\ui\widgets\chart_widget.py", line 13, in __init__
+    self.chart_manager = ChartManager(span_select_callback=span_select_callback)
+                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\GP 2\noise_analyzer\core\chart_manager.py", line 16, in __init__
+    self.create_empty_chart()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\GP 2\noise_analyzer\core\chart_manager.py", line 22, in create_empty_chart
+    self._apply_chart_style(empty=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "E:\GP 2\noise_analyzer\core\chart_manager.py", line 50, in _apply_chart_style
+    self.figure.tight_layout()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\matplotlib\figure.py", line 3640, in tight_layout
+    engine.execute(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\matplotlib\layout_engine.py", line 186, in execute
+    renderer = fig._get_renderer()
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\matplotlib\figure.py", line 2852, in _get_renderer
+    return _get_renderer(self)
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\matplotlib\backend_bases.py", line 1571, in _get_renderer
+    print_method = stack.enter_context(
+        figure.canvas._switch_canvas_and_return_print_method(fmt))
+  File "C:\Python313\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "C:\Python313\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\matplotlib\backend_bases.py", line 2026, in _switch_canvas_and_return_print_method
+    canvas_class = get_registered_canvas_class(fmt)
+  File "C:\Users\alone\AppData\Roaming\Python\Python313\site-packages\matplotlib\backend_bases.py", line 125, in get_registered_canvas_class
+    backend_class = importlib.import_module(backend_class).FigureCanvas
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'backend_kivyagg'
